@@ -1,122 +1,124 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 
-function App() {
-  const [count, setCount] = useState(0)
+// Public Website
+import PublicLayout from "./components/public/PublicLayout";
+import Home from "./pages/public/Home";
+import Services from "./pages/public/Services";
+import SearchResults from "./pages/public/SearchResults";
+import ProviderProfilePublic from "./pages/public/ProviderProfile";
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+// Authentication
+import Login from "./pages/authentication/Login";
+import SignUp from "./pages/authentication/SignUp";
+import VerifyEmail from "./pages/authentication/VerifyEmail";
+import ForgotPassword from "./pages/authentication/ForgotPassword";
+import ResetPassword from "./pages/authentication/ResetPassword";
 
-      <div className="ticks"></div>
+// Customer Module
+import CustomerLayout from "./components/customer/CustomerLayout";
+import CustomerDashboard from "./pages/customer/CustomerDashboard";
+import MyBookings from "./pages/customer/MyBookings";
+import Profile from "./pages/customer/Profile";
+import Notifications from "./pages/customer/Notifications";
+import MyReviews from "./pages/customer/MyReviews";
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+// Provider Module (Ready for teammate)
+import ProviderLayout from "./components/provider/ProviderLayout";
+import ProviderDashboard from "./pages/provider/ProviderDashboard";
+import JobRequests from "./pages/provider/JobRequests";
+import MyServices from "./pages/provider/MyServices";
+import ProviderProfile from "./pages/provider/ProviderProfile";
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+// Admin Module (Ready for teammate)
+import AdminLayout from "./components/admin/AdminLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import ManageProviders from "./pages/admin/ManageProviders";
+import ManageUsers from "./pages/admin/ManageUsers";
+import AllBookings from "./pages/admin/AllBookings";
+
+function ProtectedRoute({ children, allowedRole }) {
+  const { user } = useAuth();
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (allowedRole && user.role !== allowedRole) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
 }
 
-export default App
+export default function App() {
+  return (
+    <AuthProvider>
+      <Routes>
+        {/* Public Routes */}
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/search" element={<SearchResults />} />
+          <Route path="/provider/:id" element={<ProviderProfilePublic />} />
+        </Route>
+
+        {/* Auth Routes */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+
+        {/* Protected Customer Routes */}
+        <Route
+          path="/customer"
+          element={
+            <ProtectedRoute allowedRole="customer">
+              <CustomerLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<CustomerDashboard />} />
+          <Route path="bookings" element={<MyBookings />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="notifications" element={<Notifications />} />
+          <Route path="reviews" element={<MyReviews />} />
+        </Route>
+
+        {/* Protected Provider Routes */}
+        <Route
+          path="/provider"
+          element={
+            <ProtectedRoute allowedRole="provider">
+              <ProviderLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<ProviderDashboard />} />
+          <Route path="requests" element={<JobRequests />} />
+          <Route path="services" element={<MyServices />} />
+          <Route path="profile" element={<ProviderProfile />} />
+        </Route>
+
+        {/* Protected Admin Routes */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute allowedRole="admin">
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<AdminDashboard />} />
+          <Route path="providers" element={<ManageProviders />} />
+          <Route path="users" element={<ManageUsers />} />
+          <Route path="bookings" element={<AllBookings />} />
+        </Route>
+      </Routes>
+    </AuthProvider>
+  );
+}
