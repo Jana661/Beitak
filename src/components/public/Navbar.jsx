@@ -71,7 +71,7 @@ export default function Navbar() {
   return (
     <header className="public-navbar">
       <Link to="/" className="public-logo" onClick={closeAllMenus}>
-      <span><i class="fa-regular fa-house"></i></span>  BEITAK
+      <span><i className="fa-regular fa-house"></i></span>  BEITAK
       </Link>
 
       {/* زرار قائمة الموبايل */}
@@ -139,7 +139,7 @@ export default function Navbar() {
                 className="btn-primary account-dropdown-trigger"
                 onClick={() => setDropdownOpen((prev) => !prev)}
               >
-                <span><i class="fa-regular fa-user"></i></span><span>{user.fullName || "My Account"}</span>
+                <span><i className="fa-regular fa-user"></i></span><span>{user.fullName || "My Account"}</span>
                 <span style={{ fontSize: "12px" }}>{dropdownOpen ? "▲" : "▼"}</span>
               </button>
 

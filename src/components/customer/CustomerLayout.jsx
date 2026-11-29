@@ -15,7 +15,7 @@ export default function CustomerLayout() {
     <div className="customer-layout" dir="ltr">
       {/* القائمة الجانبية الثابتة للعميل */}
       <aside className="customer-sidebar">
-        <div className="customer-brand"><span><i class="fa-regular fa-house"></i></span> BEITAK</div>
+        <div className="customer-brand"><span><i className="fa-regular fa-house"></i></span> BEITAK</div>
 
         <nav className="customer-nav">
           <NavLink
@@ -67,19 +67,10 @@ export default function CustomerLayout() {
           <NavLink to="/" className="customer-nav-link">
             ← Back to Website
           </NavLink>
-
-          <NavLink
-            to="/customer/dashboard"
-            className={({ isActive }) =>
-              `customer-nav-link ${isActive ? "active" : ""}`
-            }
-          >
-            Dashboard
-          </NavLink>
         </nav>
 
         <button onClick={handleLogout} className="customer-logout-btn">
-          Logout
+        <span><i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" /></span>  Logout
         </button>
       </aside>
 
