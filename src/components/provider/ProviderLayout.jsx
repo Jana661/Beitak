@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import {
   INITIAL_EARNINGS_BY_MONTH,
@@ -47,12 +47,11 @@ export default function ProviderLayout() {
       <aside className={`provider-sidebar${isNavigationOpen ? " is-open" : ""}`}>
         <div className="provider-sidebar-header">
           <NavLink
-            to="/provider/dashboard"
+            to="/"
             className="provider-brand"
             onClick={closeNavigation}
           >
-            <i className="fa-solid fa-house" aria-hidden="true" />
-            <span>BEITAK</span>
+            <span><i className="fa-regular fa-house"></i></span><span>BEITAK</span>
           </NavLink>
 
           <button
@@ -76,6 +75,7 @@ export default function ProviderLayout() {
           id="provider-navigation"
           aria-label="Provider navigation"
         >
+          
           <NavLink
             to="/provider/dashboard"
             end
@@ -117,6 +117,10 @@ export default function ProviderLayout() {
             <i className="fa-solid fa-user-gear" aria-hidden="true" />
             <span>Profile &amp; Earnings</span>
           </NavLink>
+
+          <Link to="/" className="customer-nav-link">
+            ← Back to Website
+          </Link>
         </nav>
 
         <button
