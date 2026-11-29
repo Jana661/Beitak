@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import {
@@ -242,6 +243,4 @@ export default function ProviderProfile() {
           </table>
         </div>
       </section>
-    </div>
-  );
-}
+      
