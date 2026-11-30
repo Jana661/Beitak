@@ -243,4 +243,6 @@ export default function ProviderProfile() {
           </table>
         </div>
       </section>
-      
+    </div>
+  );
+}
