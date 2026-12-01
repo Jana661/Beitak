@@ -4,17 +4,19 @@ import { useAuth } from "../../context/AuthContext";
 import "../../styles/customer.css";
 
 const links = [
-  { to: "/", label: "Home", icon: "⌂", end: true },
   { to: "/admin/dashboard", label: "Overview", icon: "▦" },
   { to: "/admin/providers", label: "Manage Providers", icon: "♙" },
   { to: "/admin/users", label: "Manage Users", icon: "♧" },
   { to: "/admin/bookings", label: "All Bookings", icon: "▤" },
+  { to: "/", label: "back to website", icon: "←", end: true },
+
 ];
 
 export default function AdminLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeNavigation = () => setMenuOpen(false);
 
   const handleLogout = () => {
     logout();
@@ -41,7 +43,11 @@ export default function AdminLayout() {
             gap: 12,
           }}
         >
-          <div className="customer-brand" style={{ marginBottom: 20 }}>
+          <div
+            className="customer-brand"
+            onClick={() => navigate("/")}
+            style={{ marginBottom: 20, cursor: "pointer" }}
+          >
             BEITAK
             <div style={{ color: "#94a3b8", fontSize: 10, letterSpacing: 2, marginTop: 4 }}>
               ADMIN CONSOLE
@@ -51,6 +57,7 @@ export default function AdminLayout() {
             type="button"
             aria-label="Toggle navigation"
             onClick={() => setMenuOpen((value) => !value)}
+            
             style={{
               display: "none",
               border: "1px solid #e2e8f0",
@@ -72,6 +79,7 @@ export default function AdminLayout() {
               to={link.to}
               end={link.end}
               onClick={() => setMenuOpen(false)}
+              
               className={({ isActive }) =>
                 `customer-nav-link${isActive ? " active" : ""}`
               }
@@ -85,7 +93,8 @@ export default function AdminLayout() {
         </nav>
 
         <button type="button" className="customer-logout-btn" onClick={handleLogout}>
-          ↪ &nbsp; Log out
+          <i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" />
+          <span>Log out</span>
         </button>
       </aside>
 
